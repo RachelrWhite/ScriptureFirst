@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ScriptureFirst</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" id="logo"></span><span>ScriptureFirst</span></div>
+    <span class="streak" id="streak" hidden></span>
+  </header>
+
+  <section class="card">
+    <h2>Today's Progress</h2>
+    <ul class="progress" id="progress"></ul>
+    <p class="status" id="status"></p>
+  </section>
+
+  <button class="btn primary block" id="openJournal">Open My Journal</button>
+
+  <section class="card">
+    <h2>Blocked Sites</h2>
+    <p class="hint">ScriptureFirst appears when you visit these sites (subdomains included).</p>
+    <form id="addForm" class="add">
+      <input id="siteInput" type="text" placeholder="e.g. youtube.com" autocomplete="off" spellcheck="false" aria-label="Website to block" />
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <p class="error" id="siteError" hidden></p>
+    <button class="link" id="addCurrent" hidden></button>
+    <ul class="sites" id="sites"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Settings</h2>
+    <label class="row">
+      <span>After a reflection, unlock sites</span>
+      <select id="unlockMinutes">
+        <option value="0">for the rest of the day</option>
+        <option value="240">for 4 hours</option>
+        <option value="60">for 1 hour</option>
+        <option value="30">for 30 minutes</option>
+        <option value="15">for 15 minutes</option>
+      </select>
+    </label>
+    <label class="row">
+      <span>Minimum words per entry</span>
+      <input id="minWords" type="number" min="25" max="500" step="5" />
+    </label>
+    <button class="link" id="lockNow">Lock sites now (read the next passage)</button>
+  </section>
+
+  <footer class="quote" id="quote"></footer>
+
+  <script src="../src/passages.js"></script>
+  <script src="../src/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
